@@ -1,0 +1,9 @@
+{
+  "versionCode": 1,
+  "versionName": "1.0.0",
+  "apkAssetName": "botero-gtm.apk",
+  "apkDownloadUrl": "https://github.com/eurekudev/botero-apk/releases/latest/download/botero-gtm.apk",
+  "minVersionCode": 1,
+  "releaseNotes": "Primera versión pública de prueba para Guantánamo.",
+  "publishedAt": "2026-12-24"
+}
