@@ -10,7 +10,7 @@ Mejoras que estamos preparando.
 
 ---
 
-## 1.0.0
+## 0.1.0
 
 Primera versión de prueba para Guantánamo.
 
