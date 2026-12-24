@@ -1,57 +1,53 @@
-# Guía interna de publicación (Botero APK)
+# Publicar una APK (equipo)
 
 Repo: https://github.com/eurekudev/botero-apk  
-Asset fijo: **`botero-gtm.apk`**
+Archivo en cada release: **`botero-gtm.apk`** (nombre fijo)
 
-## Antes de compilar
+## Compilar y probar
 
-1. Keystore de **release** (el mismo en todas las versiones de prueba).
-2. En `gradle`:
-   - `versionCode` = anterior + 1
-   - `versionName` = `X.Y.Z` coherente con el tag
-3. Nombre del artefacto al subir: exactamente `botero-gtm.apk`.
+1. Mismo keystore de release siempre.
+2. Subir `versionCode` (+1) y `versionName`.
+3. Probar instalación limpia y actualización sobre la build anterior.
+4. Renombrar el APK a `botero-gtm.apk`.
 
-## Compilar
+## Subir a GitHub
+
+1. Releases → *Draft a new release*
+2. Tag: `vX.Y.Z` (ej. `v1.0.1`)
+3. Adjuntar `botero-gtm.apk`
+4. Notas claras para el usuario (qué mejora, en lenguaje simple)
+5. Publicar y comprobar:  
+   https://github.com/eurekudev/botero-apk/releases/latest/download/botero-gtm.apk
+
+6. Actualizar `version.json` y, si aplica, una línea en `CHANGELOG.md`.
+
+## Política: solo las últimas 5 versiones
+
+Los **APK no van en el historial de Git** (no hacer `git add *.apk`).  
+Solo viven en **GitHub Releases**.
+
+Para que no se acumulen descargas antiguas:
+
+1. Deja **como máximo 5 releases** publicados.
+2. Borra el release más viejo: Release → *Delete* (elimina tag opcionalmente).
+3. El repo de código (`README`, etc.) **casi no crece**: borrar un release no reescribe todo el historial de Git.
+
+Comando orientativo (requiere `gh` autenticado):
 
 ```bash
-./gradlew :app:assembleRelease
-# Ubicar el APK firmado y renombrarlo a botero-gtm.apk si hace falta
+# Listar releases
+gh release list --repo eurekudev/botero-apk
+
+# Borrar uno antiguo (ejemplo)
+gh release delete v0.9.0 --repo eurekudev/botero-apk --yes
 ```
 
-## Probar
+Automatizar “dejar solo 5” es opcional (script o Action manual); no es obligatorio.
 
-- [ ] Instalación en dispositivo limpio (sin Botero previo)
-- [ ] Actualización encima de la versión anterior (sin desinstalar)
-- [ ] Login OTP y pantalla home del rol
-- [ ] Smoke: crear solicitud o ver candidatos según rol
+## Checklist
 
-## Publicar en GitHub
-
-```bash
-# Desde una copia local de botero-apk (solo docs; el APK se sube en la UI o gh)
-git add README.md CHANGELOG.md version.json
-git commit -m "docs: release vX.Y.Z"
-git push origin main
-
-gh release create vX.Y.Z ./botero-gtm.apk \
-  --title "Botero vX.Y.Z" \
-  --notes-file CHANGELOG_SNIPPET.md
-```
-
-O desde la web: **Releases → Draft a new release** → tag `vX.Y.Z` → adjuntar `botero-gtm.apk`.
-
-## Tras publicar
-
-1. Abrir: https://github.com/eurekudev/botero-apk/releases/latest/download/botero-gtm.apk  
-2. Actualizar `version.json` en `main` (versionCode, versionName, notes, fecha).  
-3. Completar sección en `CHANGELOG.md` y vaciar `[Unreleased]` parcialmente.
-
-## Checklist rápido
-
-- [ ] Misma firma que la APK anterior  
-- [ ] `versionCode` mayor  
-- [ ] Asset llamado `botero-gtm.apk`  
-- [ ] Tag `vX.Y.Z`  
-- [ ] Changelog de la versión  
-- [ ] Enlace `latest` descarga correctamente  
-- [ ] `version.json` alineado (si se usa self-update)
+- [ ] Misma firma  
+- [ ] versionCode mayor  
+- [ ] Nombre `botero-gtm.apk`  
+- [ ] Enlace *latest* funciona  
+- [ ] ≤ 5 releases activos (borrar sobrantes)
